@@ -1,0 +1,12 @@
+[
+  {
+    "dept_cd": "HR",
+    "cntry_cd": "USA",
+    "dept_nm": "Human Resources"
+  },
+  {
+    "dept_cd": "FIN",
+    "cntry_cd": "USA",
+    "dept_nm": "Finance"
+  }
+]

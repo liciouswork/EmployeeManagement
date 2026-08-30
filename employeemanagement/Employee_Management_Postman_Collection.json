@@ -1,0 +1,839 @@
+{
+	"info": {
+		"_postman_id": "9a7f34c1-6b82-4f81-9b1e-d4c3a2e56e99",
+		"name": "Employee Management System API",
+		"description": "Complete Postman Collection for testing all functionalities of the Employee Management System.",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"auth": {
+		"type": "basic",
+		"basic": [
+			{
+				"key": "password",
+				"value": "{{admin_pass}}",
+				"type": "string"
+			},
+			{
+				"key": "username",
+				"value": "{{admin_user}}",
+				"type": "string"
+			}
+		]
+	},
+	"variable": [
+		{
+			"key": "baseUrl",
+			"value": "http://localhost:8080",
+			"type": "string"
+		},
+		{
+			"key": "admin_user",
+			"value": "arvind",
+			"type": "string"
+		},
+		{
+			"key": "admin_pass",
+			"value": "admin123",
+			"type": "string"
+		},
+		{
+			"key": "batch_job_id",
+			"value": "",
+			"type": "string"
+		}
+	],
+	"item": [
+		{
+			"name": "1. Department Management",
+			"item": [
+				{
+					"name": "Create Department",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"dept_cd\": \"ENG\",\n  \"cntry_cd\": \"USA\",\n  \"dept_nm\": \"Engineering & Technology\"\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/departments",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"departments"
+							]
+						}
+					}
+				},
+				{
+					"name": "Get Department by Code & Country",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/departments/ENG/USA",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"departments",
+								"ENG",
+								"USA"
+							]
+						}
+					}
+				},
+				{
+					"name": "Search Departments",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/departments/search?countryCode=USA&name=Engineering",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"departments",
+								"search"
+							],
+							"query": [
+								{
+									"key": "countryCode",
+									"value": "USA"
+								},
+								{
+									"key": "name",
+									"value": "Engineering"
+								},
+								{
+									"key": "deptCode",
+									"value": "ENG",
+									"disabled": true
+								}
+							]
+						}
+					}
+				},
+				{
+					"name": "Update Department",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"dept_cd\": \"ENG\",\n  \"cntry_cd\": \"USA\",\n  \"dept_nm\": \"Software Engineering & Infrastructure\"\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/departments/ENG/USA",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"departments",
+								"ENG",
+								"USA"
+							]
+						}
+					}
+				},
+				{
+					"name": "Delete Department",
+					"request": {
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/departments/ENG/USA",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"departments",
+								"ENG",
+								"USA"
+							]
+						}
+					}
+				}
+			]
+		},
+		{
+			"name": "2. Title Management",
+			"item": [
+				{
+					"name": "Create Title",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"dept_cd\": \"IT\",\n  \"cntry_cd\": \"USA\",\n  \"cprt_user_ttl\": \"Senior Cloud Architect\"\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/titles",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"titles"
+							]
+						}
+					}
+				},
+				{
+					"name": "Search Titles",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/titles/search?deptCode=IT&countryCode=USA&titleContains=Architect",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"titles",
+								"search"
+							],
+							"query": [
+								{
+									"key": "deptCode",
+									"value": "IT"
+								},
+								{
+									"key": "countryCode",
+									"value": "USA"
+								},
+								{
+									"key": "titleContains",
+									"value": "Architect"
+								}
+							]
+						}
+					}
+				},
+				{
+					"name": "Update Title",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"dept_cd\": \"IT\",\n  \"cntry_cd\": \"USA\",\n  \"cprt_user_ttl\": \"Lead Cloud Architect\"\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/titles?deptCode=IT&countryCode=USA&userTitle=Senior Cloud Architect",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"titles"
+							],
+							"query": [
+								{
+									"key": "deptCode",
+									"value": "IT"
+								},
+								{
+									"key": "countryCode",
+									"value": "USA"
+								},
+								{
+									"key": "userTitle",
+									"value": "Senior Cloud Architect"
+								}
+							]
+						}
+					}
+				},
+				{
+					"name": "Delete Title",
+					"request": {
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/titles?deptCode=IT&countryCode=USA&userTitle=Lead Cloud Architect",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"titles"
+							],
+							"query": [
+								{
+									"key": "deptCode",
+									"value": "IT"
+								},
+								{
+									"key": "countryCode",
+									"value": "USA"
+								},
+								{
+									"key": "userTitle",
+									"value": "Lead Cloud Architect"
+								}
+							]
+						}
+					}
+				}
+			]
+		},
+		{
+			"name": "3. Employee Management",
+			"item": [
+				{
+					"name": "Create Employee",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"userEmail\": \"john.doe@copart.com\",\n  \"userType\": \"FTE\",\n  \"userTitle\": \"System Administrator\",\n  \"firstName\": \"John\",\n  \"middleName\": \"Robert\",\n  \"lastName\": \"Doe\",\n  \"preferredName\": \"Johnny\",\n  \"deptCode\": \"IT\",\n  \"departmentCategoryCode\": \"CORP\",\n  \"phoneNumber\": \"+1-214-555-0199\",\n  \"managerUserId\": null,\n  \"relationshipManagerUserId\": null,\n  \"userCountry\": \"USA\",\n  \"hireDate\": \"2025-01-15\",\n  \"userStatus\": \"ACTIVE\",\n  \"address\": {\n    \"addressLine1\": \"14185 Dallas Parkway\",\n    \"city\": \"Dallas\",\n    \"state\": \"TX\",\n    \"country\": \"USA\",\n    \"postalCode\": \"75254\"\n  },\n  \"credential\": {\n    \"username\": \"johndoe\",\n    \"password\": \"Password123!\",\n    \"role\": \"EMPLOYEE\"\n  }\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/employees",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"employees"
+							]
+						}
+					}
+				},
+				{
+					"name": "Get Employee by ID",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/employees/1",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"employees",
+								"1"
+							]
+						}
+					}
+				},
+				{
+					"name": "Get Employee Title Details",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/employees/1/title",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"employees",
+								"1",
+								"title"
+							]
+						}
+					}
+				},
+				{
+					"name": "Search Employees (Paginated & Filtered)",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/employees/search?deptCode=IT&userStatus=ACTIVE&page=0&size=10&sort=userId,asc",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"employees",
+								"search"
+							],
+							"query": [
+								{
+									"key": "deptCode",
+									"value": "IT"
+								},
+								{
+									"key": "userStatus",
+									"value": "ACTIVE"
+								},
+								{
+									"key": "name",
+									"value": "John",
+									"disabled": true
+								},
+								{
+									"key": "userCountry",
+									"value": "USA",
+									"disabled": true
+								},
+								{
+									"key": "page",
+									"value": "0"
+								},
+								{
+									"key": "size",
+									"value": "10"
+								},
+								{
+									"key": "sort",
+									"value": "userId,asc"
+								}
+							]
+						}
+					}
+				},
+				{
+					"name": "Update Employee",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"userEmail\": \"john.doe@copart.com\",\n  \"userType\": \"FTE\",\n  \"userTitle\": \"System Administrator\",\n  \"firstName\": \"John\",\n  \"middleName\": \"Robert\",\n  \"lastName\": \"Doe\",\n  \"preferredName\": \"Johnny\",\n  \"deptCode\": \"IT\",\n  \"departmentCategoryCode\": \"CORP\",\n  \"phoneNumber\": \"+1-214-555-9988\",\n  \"managerUserId\": null,\n  \"relationshipManagerUserId\": null,\n  \"userCountry\": \"USA\",\n  \"hireDate\": \"2025-01-15\",\n  \"userStatus\": \"ACTIVE\",\n  \"address\": {\n    \"addressLine1\": \"5000 Headquarters Drive\",\n    \"city\": \"Plano\",\n    \"state\": \"TX\",\n    \"country\": \"USA\",\n    \"postalCode\": \"75024\"\n  }\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/employees/1",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"employees",
+								"1"
+							]
+						}
+					}
+				},
+				{
+					"name": "Delete Employee",
+					"request": {
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/employees/1",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"employees",
+								"1"
+							]
+						}
+					}
+				},
+				{
+					"name": "Export Employees (CSV)",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/employees/export?format=csv&deptCode=IT",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"employees",
+								"export"
+							],
+							"query": [
+								{
+									"key": "format",
+									"value": "csv"
+								},
+								{
+									"key": "deptCode",
+									"value": "IT"
+								}
+							]
+						}
+					}
+				},
+				{
+					"name": "Export Employees (Excel XLSX)",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/employees/export?format=xlsx&deptCode=IT",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"employees",
+								"export"
+							],
+							"query": [
+								{
+									"key": "format",
+									"value": "xlsx"
+								},
+								{
+									"key": "deptCode",
+									"value": "IT"
+								}
+							]
+						}
+					}
+				}
+			]
+		},
+		{
+			"name": "4. Address Management",
+			"item": [
+				{
+					"name": "Create Address",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"userId\": 1,\n  \"addressLine1\": \"700 Main Street\",\n  \"city\": \"Austin\",\n  \"state\": \"TX\",\n  \"country\": \"USA\",\n  \"postalCode\": \"78701\"\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/addresses",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"addresses"
+							]
+						}
+					}
+				},
+				{
+					"name": "Get Address by User ID",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/addresses/1",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"addresses",
+								"1"
+							]
+						}
+					}
+				},
+				{
+					"name": "Update Address",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"addressLine1\": \"800 Congress Ave\",\n  \"city\": \"Austin\",\n  \"state\": \"TX\",\n  \"country\": \"USA\",\n  \"postalCode\": \"78701\"\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/addresses/1",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"addresses",
+								"1"
+							]
+						}
+					}
+				},
+				{
+					"name": "Delete Address",
+					"request": {
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/addresses/1",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"addresses",
+								"1"
+							]
+						}
+					}
+				}
+			]
+		},
+		{
+			"name": "5. Batch Uploads (Async)",
+			"item": [
+				{
+					"name": "Upload Departments Batch",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "formdata",
+							"formdata": [
+								{
+									"key": "file",
+									"type": "file",
+									"src": []
+								}
+							]
+						},
+						"url": {
+							"raw": "{{baseUrl}}/departments/batchupload",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"departments",
+								"batchupload"
+							]
+						}
+					}
+				},
+				{
+					"name": "Get Department Batch Status",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/departments/batchupload/{{batch_job_id}}",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"departments",
+								"batchupload",
+								"{{batch_job_id}}"
+							]
+						}
+					}
+				},
+				{
+					"name": "Upload Titles Batch",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "formdata",
+							"formdata": [
+								{
+									"key": "file",
+									"type": "file",
+									"src": []
+								}
+							]
+						},
+						"url": {
+							"raw": "{{baseUrl}}/titles/batchupload",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"titles",
+								"batchupload"
+							]
+						}
+					}
+				},
+				{
+					"name": "Get Title Batch Status",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/titles/batchupload/{{batch_job_id}}",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"titles",
+								"batchupload",
+								"{{batch_job_id}}"
+							]
+						}
+					}
+				},
+				{
+					"name": "Upload Employees Batch",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "formdata",
+							"formdata": [
+								{
+									"key": "file",
+									"type": "file",
+									"src": []
+								}
+							]
+						},
+						"url": {
+							"raw": "{{baseUrl}}/employees/batchupload",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"employees",
+								"batchupload"
+							]
+						}
+					}
+				},
+				{
+					"name": "Get Employee Batch Status",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/employees/batchupload/{{batch_job_id}}",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"employees",
+								"batchupload",
+								"{{batch_job_id}}"
+							]
+						}
+					}
+				}
+			]
+		},
+		{
+			"name": "6. Cache Administration",
+			"item": [
+				{
+					"name": "Evict All Caches",
+					"request": {
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/admin/cache",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"admin",
+								"cache"
+							]
+						}
+					}
+				},
+				{
+					"name": "Evict Specific Cache (departmentByCode)",
+					"request": {
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/admin/cache/departmentByCode",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"admin",
+								"cache",
+								"departmentByCode"
+							]
+						}
+					}
+				}
+			]
+		},
+		{
+			"name": "7. Spring Boot Actuator",
+			"item": [
+				{
+					"name": "Actuator Health",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/actuator/health",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"actuator",
+								"health"
+							]
+						}
+					}
+				},
+				{
+					"name": "Actuator Metrics",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/actuator/metrics",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"actuator",
+								"metrics"
+							]
+						}
+					}
+				},
+				{
+					"name": "Actuator Caches",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/actuator/caches",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"actuator",
+								"caches"
+							]
+						}
+					}
+				}
+			]
+		}
+	]
+}
